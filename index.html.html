@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092d63">
+<title>RR Refrigeração | Sistema de Gestão</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box} :root{--navy:#092d63;--blue:#1264b5;--red:#e51d2a;--ice:#65b8ee;--bg:#f1f7fc;--ink:#172b45;--muted:#6b7b90}body{margin:0;background:var(--bg);font:15px Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}.top{height:76px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 28px;box-shadow:0 3px 18px #092d6312;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:12px;color:var(--navy)}.brand b{display:block;font-size:17px}.brand small{display:block;color:var(--red);font-weight:bold;letter-spacing:2px;font-size:10px;margin-top:3px}.mark{height:48px;width:48px;border-radius:50%;background:linear-gradient(140deg,var(--navy) 50%,var(--red) 50%);color:white;display:grid;place-items:center;font-weight:900;font-size:20px;border:3px solid #e9f3fc}.top-right{display:flex;align-items:center;gap:16px}.online{color:#18865b;font-size:13px;font-weight:bold}.outline{background:white;border:1px solid #ccd9e8;color:var(--navy);padding:9px 14px;border-radius:8px;cursor:pointer}.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 76px)}.sidebar{padding:24px 14px;background:var(--navy);display:flex;flex-direction:column;gap:7px}.nav{border:0;background:transparent;color:#d7e8fa;padding:14px 16px;text-align:left;border-radius:9px;cursor:pointer;font-weight:700;font-size:16px}.nav span{margin-left:10px}.nav:hover,.nav.active{background:white;color:var(--navy)}main{padding:32px;min-width:0}.page-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px;flex-wrap:wrap}h1{font-size:27px;color:var(--navy);margin:0 0 5px}h2{color:var(--navy);font-size:19px;margin:0 0 16px}.sub{color:var(--muted);margin:0}.btn{border:0;background:var(--red);color:white;padding:11px 16px;border-radius:8px;font-weight:bold;cursor:pointer}.btn.blue{background:var(--navy)}.btn:hover{filter:brightness(.94)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.card,.panel{background:white;border:1px solid #e4edf6;border-radius:13px;padding:20px;box-shadow:0 8px 24px #092d6308}.stat-label{color:var(--muted);font-size:13px;font-weight:bold}.stat-value{font-size:27px;color:var(--navy);font-weight:900;margin-top:8px}.stat-value.green{color:#15965d}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.quick button{padding:17px;background:#f5f9fd;border:1px solid #e1ebf5;border-radius:10px;text-align:left;color:var(--navy);font-weight:bold;cursor:pointer}.quick button:hover{border-color:var(--ice);background:#edf7ff}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #e9eff5;white-space:nowrap}th{font-size:12px;text-transform:uppercase;color:var(--muted)}td{font-size:14px}.empty{padding:25px;text-align:center;color:var(--muted)}form .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:#435773;font-weight:bold}.field input,.field select,.field textarea{border:1px solid #cfdae7;border-radius:8px;padding:11px;background:white;min-width:0}.field textarea{min-height:75px;resize:vertical}.form-actions{display:flex;gap:10px;margin-top:18px}.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#eaf4ff;color:var(--navy);font-size:12px;font-weight:bold}.muted{color:var(--muted)}#toast{position:fixed;bottom:20px;right:20px;background:#132b49;color:white;padding:12px 16px;border-radius:9px;display:none;z-index:10;max-width:90vw}.warning{background:#fff5e5;border:1px solid #f1d39a;color:#79520c;padding:13px 15px;border-radius:10px;margin-bottom:20px;font-size:13px;line-height:1.5}.danger{color:#b21d29}.actions{display:flex;gap:7px}.small{padding:6px 9px;font-size:12px}@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.sidebar{position:sticky;top:76px;z-index:4;flex-direction:row;overflow:auto;padding:8px}.nav{white-space:nowrap;padding:10px 12px}.nav span{margin-left:5px}main{padding:20px}}@media(max-width:600px){.top{padding:0 14px}.brand b{font-size:14px}.brand small{font-size:9px}.mark{width:42px;height:42px}.top-right{gap:7px}.online{display:none}main{padding:16px}.stats{gap:9px}.card{padding:14px}.stat-value{font-size:22px}.grid2,.form-grid{grid-template-columns:1fr!important}.quick{grid-template-columns:1fr 1fr}.page-head{align-items:flex-start}.page-head .btn{width:100%}.field.full{grid-column:auto}}
+/* Ajustes visuais extras */
+body{min-height:100vh;background:linear-gradient(135deg,#f4f8fc,#eaf3fb)}
+.sidebar{min-height:calc(100vh - 76px)}
+.nav{display:flex;align-items:center}
+.nav:first-letter{font-size:20px}
+.panel{margin-bottom:18px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark">RR</div><div><b>RR REFRIGERAÇÃO</b><small>SISTEMA DE GESTÃO</small></div></div>
+  <div class="top-right"><span class="online">● Prévia do sistema</span><button class="outline" id="refreshBtn">Atualizar</button></div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <button class="nav active" data-page="inicio">⌂ <span>Início</span></button>
+    <button class="nav" data-page="orcamentos">▤ <span>Orçamentos</span></button>
+    <button class="nav" data-page="materiais">▣ <span>Materiais</span></button>
+    <button class="nav" data-page="clientes">♙ <span>Clientes</span></button>
+    <button class="nav" data-page="historico">◷ <span>Histórico</span></button>
+    <button class="nav" data-page="garantias">⬡ <span>Garantias</span></button>
+    <button class="nav" data-page="preventivas">▦ <span>Preventivas</span></button>
+  </aside>
+  <main id="app"></main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s), money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let data=JSON.parse(localStorage.getItem('rr_demo_data')||'{"clients":[],"quotes":[],"prices":[],"materials":[],"tasks":[],"warranties":[],"preventives":[]}');
+data.materials = data.materials || [];
+
+// Clientes iniciais da RR Refrigeração (cadastro sem telefone/endereço, pois não foram informados).
+const INITIAL_CLIENTS = [
+  "Herlan Sandoval",
+  "Tica da Lisonete",
+  "Eliete Queiroz",
+  "Veio em frente ao bar",
+  "Maria Raimunda",
+  "Euds Tecsmart",
+  "Irmã Balbina",
+  "Edimilson e Jaqueline",
+  "Igreja de Unbizal",
+  "Isaias",
+  "Erlim"
+];
+data.clients = data.clients || [];
+INITIAL_CLIENTS.forEach(name => {
+  if (!data.clients.some(c => (c.name || "").trim().toLowerCase() === name.toLowerCase())) {
+    data.clients.push({name, phone:"", address:"", notes:"Cliente cadastrado a partir da lista de preventivas."});
+  }
+});
+
+
+// Clientes já atendidos pela RR Refrigeração: histórico e previsões de higienização.
+const INITIAL_PREVENTIVES = [
+ {client:"Herlan Sandoval",last:"2026-12-01",due3:"2027-03-01",due6:"2027-06-01"},
+ {client:"Tica da Lisonete",last:"2026-12-04",due3:"2027-03-04",due6:"2027-06-04"},
+ {client:"Eliete Queiroz",last:"2026-11-06",due3:"2027-02-06",due6:"2027-05-06"},
+ {client:"Veio em frente ao bar",last:"2026-11-02",due3:"2027-02-02",due6:"2027-05-02"},
+ {client:"Maria Raimunda",last:"2026-11-15",due3:"2027-02-15",due6:"2027-05-15"},
+ {client:"Euds Tecsmart",last:"2026-11-13",due3:"2027-02-13",due6:"2027-05-13"},
+ {client:"Irmã Balbina",last:"2026-12-08",due3:"2027-03-08",due6:"2027-06-08"},
+ {client:"Edimilson e Jaqueline",last:"2026-12-09",due3:"2027-03-09",due6:"2027-06-09"},
+ {client:"Igreja de Unbizal",last:"2026-12-11",due3:"2027-03-11",due6:"2027-06-11"},
+ {client:"Isaias",last:"2026-12-14",due3:"2027-03-14",due6:"2027-06-14"},
+ {client:"Erlim",last:"2026-12-14",due3:"2027-03-14",due6:"2027-06-14"}
+];
+data.preventives=data.preventives||[];
+INITIAL_PREVENTIVES.forEach(item=>{
+ if(!data.preventives.some(p=>(p.client||"").trim().toLowerCase()===item.client.toLowerCase())){
+  data.preventives.push({...item,equipment:"Ar-condicionado",next:item.due3,source:"historico-inicial"});
+ }
+});
+localStorage.setItem('rr_demo_data',JSON.stringify(data));
+
+const INSTALL_PRESETS = {
+ "9000": {label:"9.000 BTUs", materials:[
+  ["Buchas e parafusos",10],["Suporte da condensadora",50],["Tubo de cobre 3/8 (2 metros)",155],["Tubo de cobre 1/4 (2 metros)",75],["Cabo PP 4 vias",18],["Cabo PP 3 vias",15],["Fita PVC",8],["Isolamento esponjoso",19]
+ ],labor:150,helper:50,total:550},
+ "12000": {label:"12.000 BTUs", materials:[
+  ["Buchas e parafusos",10],["Suporte da condensadora",55],["Tubo de cobre 3/8 (2 metros)",170],["Tubo de cobre 1/4 (2 metros)",85],["Cabo PP 4 vias",20],["Cabo PP 3 vias",18],["Fita PVC",10],["Isolamento esponjoso",22]
+ ],labor:160,helper:50,total:600},
+ "18000": {label:"18.000 BTUs", materials:[
+  ["Buchas e parafusos",12],["Suporte da condensadora",65],["Tubo de cobre 3/8 (2 metros)",190],["Tubo de cobre 1/4 (2 metros)",100],["Cabo PP 4 vias",25],["Cabo PP 3 vias",20],["Fita PVC",12],["Isolamento esponjoso",26]
+ ],labor:200,helper:50,total:700}
+};
+let page='inicio';
+const app=$('#app');
+function save(){localStorage.setItem('rr_demo_data',JSON.stringify(data))}
+function toast(t){let x=$('#toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2600)}
+function head(t,s,a=''){return `<div class="page-head"><div><h1>${t}</h1><p class="sub">${s}</p></div>${a}</div>`}
+function button(t,fn){return `<button class="btn" onclick="${fn}">${t}</button>`}
+function date(d){return d?new Date(d+'T12:00:00').toLocaleDateString('pt-BR'):'—'}
+function field(label,name,required=false,type='text'){return `<div class="field"><label>${label}${required?' *':''}</label><input name="${name}" type="${type}" ${required?'required':''}></div>`}
+function formBox(title,desc,fields,onSave,back){
+ app.innerHTML=head(title,desc)+`<div class="panel"><form id="entry"><div class="form-grid">${fields}</div><div class="form-actions"><button class="btn">Salvar</button><button type="button" class="outline" id="cancel">Cancelar</button></div></form></div>`;
+ $('#cancel').onclick=()=>go(back);
+ $('#entry').onsubmit=e=>{e.preventDefault();let obj=Object.fromEntries(new FormData(e.target));onSave(obj);save();toast('Registro salvo nesta prévia.');go(back)}
+}
+function table(rows,cols){return rows.length?`<div class="table-wrap"><table><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[2]?c[2](r[c[0]]):String(r[c[0]]||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nenhum registro cadastrado ainda.</div>'}
+function dashboard(){
+ let m=new Date().toISOString().slice(0,7),qs=data.quotes.filter(q=>q.date?.slice(0,7)===m),sum=qs.reduce((a,q)=>a+Number(q.total||0),0);
+ return head('Painel inicial','Visão geral da RR Refrigeração')+
+ `<div class="warning"><b>Modo de demonstração:</b> os registros ficam salvos somente neste navegador. A sincronização na nuvem será ativada depois da configuração segura do Supabase.</div>
+ <div class="stats">
+ <div class="card"><div class="stat-label">Orçamentos do mês</div><div class="stat-value">${qs.length}</div></div>
+ <div class="card"><div class="stat-label">Valor dos orçamentos</div><div class="stat-value green">${money(sum)}</div></div>
+ <div class="card"><div class="stat-label">Clientes cadastrados</div><div class="stat-value">${data.clients.length}</div></div>
+ <div class="card"><div class="stat-label">Tarefas pendentes</div><div class="stat-value">${data.tasks.filter(x=>x.status!=='Concluída').length}</div></div></div>
+ <div class="grid2"><div class="panel"><h2>Acesso rápido</h2><div class="quick">
+ <button onclick="quoteForm()">＋ Criar orçamento</button><button onclick="go('precos')">◇ Tabela de preços</button><button onclick="clientForm()">♙ Novo cliente</button><button onclick="go('historico')">◷ Histórico</button><button onclick="go('garantias')">⬡ Garantias</button><button onclick="go('preventivas')">▦ Preventivas</button></div></div>
+ <div class="panel"><h2>Orçamentos recentes</h2>${table(data.quotes.slice(-5).reverse(),[['client','Cliente'],['service','Serviço'],['btus','BTUs'],['date','Data'],['total','Total',v=>money(v)],['status','Status']])}</div></div>`
+}
+function clientForm(){formBox('Novo cliente','Cadastre os dados do cliente',field('Nome completo','name',true)+field('Telefone / WhatsApp','phone',true)+field('Endereço','address')+`<div class="field full"><label>Observações</label><textarea name="notes"></textarea></div>`,o=>data.clients.push(o),'clientes')}
+function editClient(index){
+ const c=data.clients[index]; if(!c)return;
+ app.innerHTML=head('Editar cliente','Atualize os dados do cadastro')+
+ `<div class="panel"><form id="editClientEntry"><div class="form-grid">
+ <div class="field"><label>Nome completo *</label><input name="name" required value="${escapeText(c.name||'')}"></div>
+ <div class="field"><label>Telefone / WhatsApp</label><input name="phone" value="${escapeText(c.phone||'')}"></div>
+ <div class="field full"><label>Endereço</label><input name="address" value="${escapeText(c.address||'')}"></div>
+ <div class="field full"><label>Observações</label><textarea name="notes">${escapeText(c.notes||'')}</textarea></div>
+ </div><div class="form-actions"><button class="btn">Salvar alterações</button><button type="button" class="outline" id="cancelEditClient">Cancelar</button></div></form></div>`;
+ $('#cancelEditClient').onclick=()=>go('clientes');
+ $('#editClientEntry').onsubmit=e=>{
+  e.preventDefault();
+  const updated=Object.fromEntries(new FormData(e.target));
+  data.clients[index]={...data.clients[index],...updated};
+  save();toast('Cadastro do cliente atualizado.');go('clientes');
+ };
+}
+function quoteForm(){
+ const options=Object.entries(INSTALL_PRESETS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
+ app.innerHTML=head('Criar orçamento','Os valores de instalação serão preenchidos conforme a capacidade escolhida')+
+ `<div class="panel"><form id="quoteEntry"><div class="form-grid">
+ ${field('Nome do cliente','client',true)}${field('Telefone','phone')}
+ <div class="field"><label>Serviço *</label><select name="service" id="qService" required><option>Instalação</option><option>Higienização</option><option>Manutenção</option><option>Conserto</option></select></div>
+ <div class="field"><label>Capacidade do ar-condicionado *</label><select name="btus" id="qBtus" required><option value="">Selecione a capacidade</option>${options}</select></div>
+ ${field('Marca do aparelho','brand')}
+ ${field('Materiais (R$)','materials',true,'number')}
+ ${field('Mão de obra (R$)','labor',true,'number')}
+ ${field('Ajudante (R$)','helper',false,'number')}
+ ${field('Desconto (R$)','discount',false,'number')}
+ <div class="field"><label>Valor total</label><input id="qTotal" readonly value="Selecione a capacidade"></div>
+ <div class="field full"><label>Materiais incluídos no orçamento</label><div id="qBreakdown" class="warning">Escolha 9.000, 12.000 ou 18.000 BTUs para carregar a composição.</div></div>
+ <div class="field full"><label>Observações</label><textarea name="description"></textarea></div>
+ </div><div class="form-actions"><button class="btn">Salvar orçamento</button><button type="button" class="outline" onclick="go('orcamentos')">Cancelar</button></div></form></div>`;
+ const f=$('#quoteEntry');
+ const calc=()=>{$('#qTotal').value=money(Number(f.materials.value||0)+Number(f.labor.value||0)+Number(f.helper.value||0)-Number(f.discount.value||0))};
+ $('#qBtus').addEventListener('change',()=>{
+  const preset=INSTALL_PRESETS[f.btus.value]; if(!preset)return;
+  f.materials.value=preset.materials.reduce((s,x)=>s+x[1],0);
+  f.labor.value=preset.labor; f.helper.value=preset.helper; calc();
+  $('#qBreakdown').innerHTML=`<b>Composição para ${preset.label}</b><br>`+preset.materials.map(x=>`${x[0]}: ${money(x[1])}`).join('<br>')+
+  `<hr>Mão de obra: ${money(preset.labor)}<br>Ajudante: ${money(preset.helper)}<br><b>Total: ${money(preset.total)}</b><br><small>Considera 2 metros de cada medida de tubulação, conforme o orçamento de referência.</small>`;
+ });
+ ['materials','labor','helper','discount'].forEach(n=>f[n].addEventListener('input',calc));
+ f.onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(f));o.materials=Number(o.materials||0);o.labor=Number(o.labor||0);o.helper=Number(o.helper||0);o.discount=Number(o.discount||0);o.total=o.materials+o.labor+o.helper-o.discount;o.date=new Date().toISOString().slice(0,10);o.status='Pendente';o.material_breakdown=INSTALL_PRESETS[o.btus]?.materials||[];data.quotes.push(o);save();toast('Orçamento salvo.');go('orcamentos')};
+}
+
+function escapeText(value=''){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function generateQuotePDF(index){
+ const q=data.quotes[index]; if(!q)return;
+ if(!window.jspdf||!window.jspdf.jsPDF){toast('Não foi possível carregar o gerador de PDF. Verifique sua internet e tente novamente.');return}
+ const {jsPDF}=window.jspdf;
+ const doc=new jsPDF({unit:'mm',format:'a4'});
+ const navy=[9,45,99], red=[229,29,42], gray=[90,105,122];
+ const left=18, right=192; let y=18;
+ // Brand header
+ doc.setFillColor(...navy); doc.roundedRect(left,y,174,27,3,3,'F');
+ doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(18);
+ doc.text('RR REFRIGERAÇÃO',left+8,y+11);
+ doc.setFont('helvetica','normal'); doc.setFontSize(9);
+ doc.text('ORÇAMENTO DE SERVIÇOS',left+8,y+19);
+ doc.setTextColor(255,255,255); doc.setFontSize(9);
+ doc.text('Instalação • Higienização • Manutenção • Conserto',right-8,y+11,{align:'right'});
+ y+=39;
+ doc.setTextColor(...navy); doc.setFont('helvetica','bold'); doc.setFontSize(15);
+ doc.text('ORÇAMENTO',left,y);
+ doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(...gray);
+ doc.text('Data: '+date(q.date),right,y,{align:'right'});
+ y+=10;
+ // Client details
+ doc.setDrawColor(220,230,240); doc.roundedRect(left,y,174,29,2,2);
+ doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(...navy);
+ doc.text('DADOS DO CLIENTE',left+5,y+7);
+ doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(35,45,58);
+ doc.text('Cliente: '+String(q.client||'—'),left+5,y+15);
+ doc.text('Telefone: '+String(q.phone||'—'),left+5,y+22);
+ y+=39;
+ doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(...navy);
+ doc.text('DESCRIÇÃO DO SERVIÇO',left,y); y+=7;
+ doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(35,45,58);
+ const description=[q.service||'Serviço',q.btus?(q.btus+' BTUs'):'',q.brand?('Marca: '+q.brand):''].filter(Boolean).join(' — ');
+ doc.text(doc.splitTextToSize(description,168),left,y); y+=12;
+ // Values
+ doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(...navy);
+ doc.text('COMPOSIÇÃO DO ORÇAMENTO',left,y); y+=7;
+ const rows=[];
+ const breakdown=q.material_breakdown||[];
+ if(breakdown.length){
+   breakdown.forEach(item=>rows.push([String(item[0]),money(item[1])]));
+ } else {
+   rows.push(['Materiais',money(q.materials)]);
+ }
+ rows.push(['Mão de obra',money(q.labor)]);
+ if(Number(q.helper||0)>0) rows.push(['Ajudante',money(q.helper)]);
+ if(Number(q.discount||0)>0) rows.push(['Desconto','- '+money(q.discount)]);
+ doc.setFillColor(241,247,252); doc.rect(left,y,174,8,'F');
+ doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(...navy);
+ doc.text('Descrição',left+3,y+5.5); doc.text('Valor',right-3,y+5.5,{align:'right'}); y+=8;
+ doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(35,45,58);
+ rows.forEach((row,i)=>{
+   if(y>255){doc.addPage();y=20}
+   doc.setDrawColor(230,236,243); doc.line(left,y+6,right,y+6);
+   doc.text(doc.splitTextToSize(row[0],125),left+3,y+4.5);
+   doc.text(row[1],right-3,y+4.5,{align:'right'});
+   y+=8;
+ });
+ y+=5;
+ doc.setFillColor(...navy); doc.roundedRect(left,y,174,15,2,2,'F');
+ doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(11);
+ doc.text('VALOR TOTAL',left+5,y+9.5);
+ doc.setFontSize(14); doc.text(money(q.total),right-5,y+10,{align:'right'});
+ y+=25;
+ if(q.description){
+   doc.setTextColor(...navy);doc.setFontSize(9);doc.setFont('helvetica','bold');doc.text('OBSERVAÇÕES',left,y);y+=6;
+   doc.setTextColor(55,65,80);doc.setFont('helvetica','normal');
+   const lines=doc.splitTextToSize(String(q.description),170);doc.text(lines,left,y);y+=lines.length*5+5;
+ }
+ doc.setDrawColor(220,230,240);doc.line(left,275,right,275);
+ doc.setTextColor(...gray);doc.setFontSize(8);doc.setFont('helvetica','normal');
+ doc.text('RR Refrigeração — Obrigado pela preferência!',105,282,{align:'center'});
+ doc.text('Este orçamento está sujeito à aprovação do cliente.',105,287,{align:'center'});
+ const safeName=String(q.client||'cliente').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_|_$/g,'');
+ doc.save('Orcamento_RR_'+safeName+'.pdf');
+}
+
+function priceForm(){formBox('Adicionar preço','Cadastre um serviço ou material',field('Nome','name',true)+field('Preço (R$)','price',true,'number')+field('Detalhes','details'),o=>data.prices.push(o),'precos')}
+function simpleForm(key,title,fields){formBox('Novo registro',title,fields,o=>data[key].push(o),key)}
+function render(){
+ const pages={
+ inicio:dashboard,
+ clientes:()=>head('Clientes','Cadastre, consulte e edite as informações dos clientes',button('+ Novo cliente','clientForm()'))+
+   `<div class="panel">${data.clients.length?`<div class="table-wrap"><table><thead><tr><th>Nome</th><th>Telefone</th><th>Endereço</th><th>Ações</th></tr></thead><tbody>${data.clients.map((c,i)=>`<tr><td><b>${escapeText(c.name||'—')}</b></td><td>${escapeText(c.phone||'—')}</td><td>${escapeText(c.address||'—')}</td><td><button class="btn blue small" onclick="editClient(${i})">Editar</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nenhum cliente cadastrado ainda.</div>'}</div>`,
+ orcamentos:()=>head('Orçamentos','Crie, acompanhe e gere PDFs para enviar aos clientes',button('+ Criar orçamento','quoteForm()'))+
+  `<div class="panel">${data.quotes.length?`<div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Serviço</th><th>Capacidade</th><th>Data</th><th>Total</th><th>Status</th><th>PDF</th></tr></thead><tbody>${data.quotes.slice().reverse().map(q=>{const idx=data.quotes.indexOf(q);return `<tr><td>${escapeText(q.client)}</td><td>${escapeText(q.service)}</td><td>${escapeText(q.btus||'—')} BTUs</td><td>${date(q.date)}</td><td><b>${money(q.total)}</b></td><td><span class="pill">${escapeText(q.status||'Pendente')}</span></td><td><button class="btn small" onclick="generateQuotePDF(${idx})">Baixar PDF</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Nenhum orçamento cadastrado ainda.</div>'}</div>`,
+ materiais:()=>head('Materiais','Valores de materiais por capacidade de instalação',button('+ Cadastrar outro material','materialForm()'))+
+ `<div class="panel"><h2>Materiais para instalação — preços de referência</h2><p class="sub">Valores cadastrados conforme os três orçamentos enviados. A tubulação considera 2 metros de cada medida.</p>
+ ${Object.entries(INSTALL_PRESETS).map(([k,p])=>`<h2 style="margin-top:22px">${p.label}</h2><div class="table-wrap"><table><thead><tr><th>Material</th><th>Valor</th></tr></thead><tbody>${p.materials.map(m=>`<tr><td>${m[0]}</td><td>${money(m[1])}</td></tr>`).join('')}</tbody><tfoot><tr><th>Total de materiais</th><th>${money(p.materials.reduce((s,m)=>s+m[1],0))}</th></tr></tfoot></table></div><p class="muted">Mão de obra: ${money(p.labor)} · Ajudante: ${money(p.helper)} · <b>Total instalação: ${money(p.total)}</b></p>`).join('')}</div>
+ <div class="panel"><h2>Materiais adicionais cadastrados</h2>${table(data.materials,[['name','Material'],['unit','Unidade'],['quantity','Quantidade'],['price','Valor unitário',v=>money(v)],['stock_value','Valor em estoque',v=>money(v)]])}</div>`,
+ historico:()=>head('Histórico','Orçamentos e serviços registrados')+`<div class="panel">${table(data.quotes.slice().reverse(),[['client','Cliente'],['service','Serviço'],['btus','BTUs'],['date','Data'],['total','Total',v=>money(v)],['status','Status']])}</div>`,
+ garantias:()=>head('Garantias','Acompanhe os prazos de garantia',button('+ Nova garantia',"warrantyForm()"))+`<div class="panel">${table(data.warranties,[['client','Cliente'],['service','Serviço'],['expires','Validade até']])}</div>`,
+ preventivas:()=>head('Preventivas','Histórico de higienização e próximas datas recomendadas',button('+ Nova preventiva',"preventiveForm()"))+
+ `<div class="stats">
+ <div class="card"><div class="stat-label">Clientes acompanhados</div><div class="stat-value">${data.preventives.length}</div></div>
+ <div class="card"><div class="stat-label">Próximas em 3 meses</div><div class="stat-value">${data.preventives.filter(p=>p.due3).length}</div></div>
+ <div class="card"><div class="stat-label">Previsões em 6 meses</div><div class="stat-value">${data.preventives.filter(p=>p.due6).length}</div></div>
+ </div><div class="panel"><h2>Agenda de higienização</h2>${data.preventives.length?`<div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Última higienização</th><th>+3 meses</th><th>+6 meses</th></tr></thead><tbody>${data.preventives.map(p=>`<tr><td><b>${escapeText(p.client||'—')}</b></td><td>${date(p.last)}</td><td>${date(p.due3||p.next)}</td><td>${date(p.due6)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nenhuma manutenção preventiva cadastrada.</div>'}</div>` ,
+ };
+ app.innerHTML=(pages[page]||dashboard)()
+}
+function materialForm(){
+ formBox('Adicionar material','Cadastre o material, unidade, quantidade e valor unitário',
+ field('Nome do material','name',true)+
+ `<div class="field"><label>Unidade</label><select name="unit"><option>unidade</option><option>metro</option><option>rolo</option><option>quilo</option><option>litro</option><option>pacote</option><option>caixa</option></select></div>`+
+ field('Quantidade em estoque','quantity',false,'number')+
+ field('Valor unitário (R$)','price',true,'number')+
+ `<div class="field full"><label>Observações</label><textarea name="notes"></textarea></div>`,
+ o=>{o.quantity=Number(o.quantity||0);o.price=Number(o.price||0);o.stock_value=o.quantity*o.price;data.materials.push(o)},'materiais')
+}
+function warrantyForm(){simpleForm('warranties','Cadastro de garantia',field('Cliente','client',true)+field('Serviço','service',true)+field('Início','start',false,'date')+field('Validade até','expires',false,'date'))}
+function preventiveForm(){simpleForm('preventives','Manutenção preventiva',field('Cliente','client',true)+field('Equipamento','equipment')+field('Última manutenção','last',false,'date')+field('Próxima manutenção','next',false,'date'))}
+function taskForm(){simpleForm('tasks','Nova tarefa',field('Descrição da tarefa','title',true)+field('Data','due',false,'date')+`<div class="field"><label>Status</label><select name="status"><option>Pendente</option><option>Em andamento</option><option>Concluída</option></select></div>`)}
+function go(p){page=p;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>go(b.dataset.page));
+$('#refreshBtn').onclick=()=>{data=JSON.parse(localStorage.getItem('rr_demo_data')||'{"clients":[],"quotes":[],"prices":[],"tasks":[],"warranties":[],"preventives":[]}');render();toast('Painel atualizado')};
+window.go=go;window.clientForm=clientForm;window.editClient=editClient;window.quoteForm=quoteForm;window.generateQuotePDF=generateQuotePDF;window.priceForm=priceForm;window.materialForm=materialForm;window.warrantyForm=warrantyForm;window.preventiveForm=preventiveForm;window.taskForm=taskForm;
+render();
+</script>
+</body></html>
